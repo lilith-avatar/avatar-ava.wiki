@@ -1,6 +1,12 @@
 # 插件模块说明 Plugin
 
-## UI动画模块 `FUNC_UIAnimation`
+## `FUNC_UIAnimation`
+
+### 插件用途
+UI动画插件，用CSV表格来实现UI动画的效果
+
+### 作者
+* 张心悟 [@lilith-avatar-sidzhang](https://github.com/lilith-avatar-sidzhang)
 
 ### 主要函数
 ```lua
