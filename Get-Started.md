@@ -391,4 +391,4 @@
 
 ## 参考手册
 
-#### 若想快速查阅框架中自带的一些方法，可以查阅[参考手册](https://github.com/lilith-avatar/avatar-ava/wiki/%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
+#### 若想快速查阅框架中自带的一些方法，可以查阅[参考手册](https://github.com/lilith-avatar/avatar-ava/wiki/Reference)
