@@ -106,17 +106,16 @@ YourModule = require(_yourModuleFolder.YourModule)
 
 ## 事件监听
 
-### 服务器事件
 
 ```lua
-EventUtil.LinkConnects(world.S_Event, YouServerModule, 'YouServerModule', this)
+EventUtil.LinkConnects(_eventFolder,_module, _moduleName,_this)
 ```
-
-### 客户端事件
-
-```lua
-EventUtil.LinkConnects(localPlayer.C_Event, YouClientModule, 'YouClientModule', this)
-```
+| 参数                                 | 描述 | 类型 |
+| ------------------------------------ | :------: |:------: |
+| _eventFolder  |    事件所在的节点folder,框架中服务器端为world.S_Event,客户端为localPlayer.C_Event  |Object|
+| _module     | 模块     |Object|
+| _moduleName   |module的名字,用于打印日志     |String|
+| _this   |module的self指针,用于闭包,通常不用更改     |Object|
 
 ## 事件绑定
 
@@ -145,6 +144,7 @@ NetUtil.Fire_S(_eventName, ...)
 ```lua
 NetUtil.Fire_C(_eventName,_player, ...)
 ```
+
 
 ## 事件广播
 
