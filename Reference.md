@@ -25,6 +25,10 @@
 >    - [添加表](#添加表)
 >    - [预读表](#预读表)
 >    - [调用表](#调用表)
+> - [对象池](#对象池)
+>    - [创建对象池](#创建对象池)
+>    - [从池中创建对象](#从池中创建对象)
+>    - [从世界中销毁对象到池中](#从世界中销毁对象到池中)
 
 
 
@@ -151,7 +155,7 @@ NetUtil.Broadcast(_eventName, ...)
 
 ## 读表操作
 
-在World->Global->Module->S_Module中自带了一个`CsvConfigModule`,他是通过`CsvUtilModule`实现的
+在S_Module->GameCsvModule和C_Module->PlayerCsvModule中包含了读表的操作。
 
 ### 添加表
 
@@ -159,10 +163,49 @@ NetUtil.Broadcast(_eventName, ...)
 
 ### 预读表
 
-在CsvConfig.PreLoad下添加对应表的信息，这个表会在模块初始化时预读。
+在`GameCsv.PreLoad`或者`PlayerCsv.PreLoad`下添加对应表的信息，这个表会在模块初始化时预读。
 
 ### 调用表
 
-    CsvConfig.YourTableName
+服务器端调用方法为：`GameCsv.YourTableName`
+
+客户端调用方法为：`PlayerCsv.YourTableName`
+
+## 对象池
+
+在框架的Utility目录下实现了ObjPoolUtilModule
+
+### 创建对象池
+
+创建对象池的方法为`ObjPoolUtil.Newpool(String _folderName,_objName,_maxCount)`
+
+| 参数                                 | 描述 | 类型 |
+| ------------------------------------ | :------: |:------: |
+| _folderName  |    世界下的目录名称，用于对象池目录的管理  |string|
+| _objName     | 对象名称，在Archetype下应存在同名对象     |string|
+| _maxCount   |对象池的最大上限，超过此上限将会销毁     |int|
+
+这个方法会返回一个对象池，故用法通常为：
+
+```lua
+    local YourPoolName = ObjPoolUtil.Newpool(String _folderName,_objName,_maxCount)
+```
+
+### 从池中创建对象
+
+    YourPoolName:Create(_position,_rotation)
+
+| 参数                                 | 描述 | 类型 |
+| ------------------------------------ | :------: |:------: |
+| _position             | 创建对象位置|Vector3|
+| _rotation             | 创建对象角度|EulerDegree|
+
+### 从世界中销毁对象到池中
+
+    YourPoolName:Destroy(_obj)
+
+| 参数                                 | 描述 |类型 |
+| ------------------------------------ | :------: |:------: |
+| _obj            | 要销毁的对象|Object|
 
 
