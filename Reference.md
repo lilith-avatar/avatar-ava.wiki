@@ -30,7 +30,7 @@
 >    - [从池中创建对象](#从池中创建对象)
 >    - [从世界中销毁对象到池中](#从世界中销毁对象到池中)
 > - [Debug工具](#Debug工具)
-
+> - [摄像机工具](#摄像机工具)
 
 ## GameManager
 游戏流程的控制模块
@@ -188,12 +188,12 @@ NetUtil.Broadcast(_eventName, ...)
 这个方法会返回一个对象池，故用法通常为：
 
 ```lua
-    local YourPoolName = ObjPoolUtil.Newpool(String _folderName,_objName,_maxCount)
+local YourPoolName = ObjPoolUtil.Newpool(String _folderName,_objName,_maxCount)
 ```
 
 ### 从池中创建对象
 ```lua
-    YourPoolName:Create(_position,_rotation)
+YourPoolName:Create(_position,_rotation)
 ```
 
 | 参数                                 | 描述 | 类型 |
@@ -206,7 +206,7 @@ NetUtil.Broadcast(_eventName, ...)
 ### 从世界中销毁对象到池中
 
 ```lua
-    YourPoolName:Destroy(_obj)
+YourPoolName:Destroy(_obj)
 ```
 
 | 参数                                 | 描述 |类型 |
@@ -224,3 +224,16 @@ NetUtil.Broadcast(_eventName, ...)
 | DEBUG()            | 主要用于开发过程中打印一些运行信息|
 | INFO()            | 用于生产环境中输出程序运行的一些重要信息|
 | WARN()            | 表明会出现潜在错误的情形 有些信息不是错误信息 但是也要给程序员的一些提示|
+
+## 摄像机工具
+截至1.1.1版本，框架实现了让摄像机在水平面上转动到和角色朝向一致的角度的功能。
+
+```lua
+CamUtil.ToRoleForward(_player, _cam, _time)
+```
+
+| 参数                                 | 描述 | 类型 |
+| ------------------------------------ | :------: |:------: |
+| _player             | 摄像机看向的物体|PlayerInstance|
+| _cam             | 转动的摄像机|Camera|
+| _time             | 转动过程的时间，不填则瞬间转动|number|
