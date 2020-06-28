@@ -7,8 +7,16 @@
     * NetUtilModule
     * CsvUtilModule
     * EventUtilModule
+    * LogUtilModule
+    * CamUtilModule
+    * UuidModule
+    * LuaJsonUtilModule
+    * ObjPoolUtilModule
+    * SoundUtilModule
+    * LinkedListModule
   * Plugin
     * FUNC_UIAnimation
+    * FUNC_Guide
   * Define
     * GlobalDefModule
     * ConstDefModule
@@ -16,20 +24,29 @@
     * S_Module
       * GameMgrModule
       * CsvConfigModule
+      * TimeMgrModule
       * ExampleAModule
     * C_Module
       * PlayerMgrModule
+      * PlayerCsvModule
       * ExampleBModule
   * Csv
+    * Sound
     * UIAnimation
     * Example01
     * Example02
+  * DataStore
 * S_Event
   * Example01CustomEvent
   * Example02CustomEvent
   * Example03CustomEvent
 * S_Code
   * ServerMain
+  * Test
+    * TestServerMainScript
+    * TestTimeMgrScript
+    * TestUuidScript
+    * TestLinkedListScript
 * BaseFloor
 * SpawnLocations
 * BGM
@@ -37,16 +54,21 @@
 * Players
 * Terrain
 ### Player Hierarchy
-* C_Event
-  * ClientExample01Event
-  * ClientExample02Event
-  * ClientExample03Event
-* Avatar
-* NameGUI
-* HealthGUI
-* Local
-  * ScreenGUI
-  * ConstrainFree
-  * C_Code
-    * PlayerControlScript
-    * PlayerMain
+* Player
+  * C_Event
+    * AnimationStateEvent
+    * StartAnimationEvent
+    * Test01ClientEvent
+    * Test02ClientEvent
+  * Avatar
+  * GuiName
+  * GuiHealth
+  * Local
+    * GuiControl
+    * ConstrainFree
+    * C_Code
+      * PlayerControlScript
+      * PlayerGuiScript
+      * PlayerMain
+* GuideArchetype
+  * ClickGuide
