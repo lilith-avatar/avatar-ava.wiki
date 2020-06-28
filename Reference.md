@@ -192,8 +192,9 @@ NetUtil.Broadcast(_eventName, ...)
 ```
 
 ### 从池中创建对象
-
+```lua
     YourPoolName:Create(_position,_rotation)
+```
 
 | 参数                                 | 描述 | 类型 |
 | ------------------------------------ | :------: |:------: |
@@ -204,7 +205,9 @@ NetUtil.Broadcast(_eventName, ...)
 
 ### 从世界中销毁对象到池中
 
+```lua
     YourPoolName:Destroy(_obj)
+```
 
 | 参数                                 | 描述 |类型 |
 | ------------------------------------ | :------: |:------: |
