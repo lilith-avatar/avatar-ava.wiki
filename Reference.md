@@ -216,14 +216,14 @@ YourPoolName:Destroy(_obj)
 
 ## Debug工具
 
-框架中自带了一些Debug工具，这些Debug有多个输出级别可以选择。
+框架中自带了一些Debug工具，这些Debug有多个输出级别可以选择，他们在全局定义中已经被定义了，可以在脚本中直接使用。
 
 | 方法                                 | 描述 |
 | ------------------------------------ | :------: |
-| TEST()            | 测试用的输出|
-| DEBUG()            | 主要用于开发过程中打印一些运行信息|
-| INFO()            | 用于生产环境中输出程序运行的一些重要信息|
-| WARN()            | 表明会出现潜在错误的情形 有些信息不是错误信息 但是也要给程序员的一些提示|
+| `test()`            | 测试用的输出|
+| `debug()`           | 主要用于开发过程中打印一些运行信息|
+| `info()`            | 用于生产环境中输出程序运行的一些重要信息|
+| `warn()`            | 表明会出现潜在错误的情形 有些信息不是错误信息 但是也要给程序员的一些提示|
 
 ## 摄像机工具
 截至1.1.1版本，框架实现了让摄像机在水平面上转动到和角色朝向一致的角度的功能。
@@ -237,3 +237,20 @@ CamUtil.ToRoleForward(_player, _cam, _time)
 | _player             | 摄像机看向的物体|PlayerInstance|
 | _cam             | 转动的摄像机|Camera|
 | _time             | 转动过程的时间，不填则瞬间转动|number|
+
+## 音效播放模块
+
+框架中实现了音效的播放模块，需要在World->Csv下的Sound表中进行音效的添加，然后使用SoundUtilModule中的方法：
+
+```lua
+SoundUtil:PlaySound(_ID, _SoundSourceObj)
+```
+
+| 参数                                 | 描述 | 类型 |
+| ------------------------------------ | :------: |:------: |
+| _ID            | 音效的ID |int|
+| _SoundSourceObj             | 音效挂载物体，不填则为2D音效,挂载在主摄像机上|Object|
+
+## C#双向链表
+
+工具模块中提供了类似C#双向链表的模块，可以查看[Wiki](https://wiki.lilithgames.com/pages/viewpage.action?pageId=39396591)或者[程智的Github仓库](https://github.com/BruceCheng1995/LuaLinkedList)
