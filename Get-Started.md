@@ -315,7 +315,7 @@
 在[编写一个服务器模块](#编写一个服务器模块)和[编写一个客户端模块](#编写一个客户端模块)中，我们在Init函数里调用了InitListener(),而且在模块中定义了该方法。
 ``` lua
 	function ButtonPrint:InitListeners()
-		EventUtil.LinkConnects(world.S_Event, ButtonPrint, 'ButtonPrint', this)
+		EventUtil.LinkConnects(localPlayer.C_Event, ButtonPrint, 'ButtonPrint', this)
 	end
 ```
 在框架中，_eventFoler参数的值在服务器端为`world.S_Event` , 在客户端的为`localPlayer.C_Event`
