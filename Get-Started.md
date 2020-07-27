@@ -340,7 +340,7 @@
 	end
 		
 	function Btn:InitListeners()
-		EventUtil.LinkConnects(localPlayer.C_Event, Btn, 'Btn', this)
+		EventUtil.LinkConnects(world.S_Event, Btn, 'Btn', this)
 	end
 
 	function Btn:BtnPrintEventHandler()
