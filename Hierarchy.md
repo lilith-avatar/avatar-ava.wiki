@@ -63,10 +63,10 @@
     * **`GuiControl`** ![编辑器默认][1]
     * **`C_Code`** 服务器脚本目录
       * **`PlayerControlScript`** 玩家控制默认脚本，用于控制玩家移动等基本操作 ![编辑器默认][1]
-      * <a name='PlayerGuiScript'>**`PlayerGuiScript`**</a> 玩家GUI默认脚本，用于显示玩家姓名、血条等，控制`NameGui`和`HealthGui` ![编辑器默认][1]
+      * <a name='PlayerGuiScript'>**`PlayerGuiScript`**</a> 玩家GUI默认脚本，用于显示玩家姓名、血条等，控制[`NameGui`](#NameGui)和[`HealthGui`](#HealthGui) ![编辑器默认][1]
       * **`ClientMainScript`** Ava框架客户端入口，启动Ava框架  ![入口][3]
-  * **`NameGui`** 玩家姓名UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
-  * **`HealthGui`** 玩家血条UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
+  * <a name='NameGui'>**`NameGui`**</a> 玩家姓名UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
+  * <a name='HealthGui'>**`HealthGui`**</a> 玩家血条UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
 
 * <a name='GuideArchetype'>**`GuideArchetype`**</a> 玩家引导插件所需的Archetype，被[`Global.Plugin.FUNC_Guide`](#FUNC_Guide)插件控制
   * **`ClickGuide`** 点击事件的UI Panel
