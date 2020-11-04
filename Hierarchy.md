@@ -10,8 +10,8 @@
     * **`Utility`** 工具模块目录，客户端服务器可通用
       * **`ModuleUtilModule`** 模块载入工具，用于[`ModuleRequireScript`](#ModuleRequireScript)里的批量载入
       * **`NetUtilModule`** 网络事件发送工具
-      * **`CsvUtilModule`** CSV表格载入工具
-      * **`XlsUtilModule`** Excel生成的Lua代码载入工具，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
+      * **`CsvUtilModule`** CSV表格载入工具，用于载入[`Global.Csv`](#Csv)目录下的CSV文件
+      * **`XlsUtilModule`** Excel生成的Lua代码载入工具，用于载入[`Global.Xls`](#Xls)目录下的Lua文件，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
       * **`EventUtilModule`** [`S_Module`](#S_Module)和[`C_Module`](#C_Module)中的事件自动绑定工具
       * **`TimeUtilModule`** 时间工具，用于函数的延时执行和按照时间间隔循环执行
       * **`LogUtilModule`** 日志输出工具 ![已作废][2]
@@ -35,15 +35,15 @@
       * **`GlobalDataModule`** 全局变量模块，用于存储跨模块的引用的数据
       * **`ConstModule`** 全局常量模块，运行中不可修改
       * **`EventsModule`** 全局事件定义模块，包括服务器/客户端，框架运行后会自动生成对应的`CustomEvent`
-      * <a name='ConfigModule'>**`ConfigModule`**</a> 在`Global.Csv`目录下需要预加载的CSV，用于将CSV表格在运行中生成Lua Table
+      * <a name='ConfigModule'>**`ConfigModule`**</a> 在[`Global.Csv`](#Csv)目录下需要预加载的CSV，用于将CSV表格在运行中生成Lua Table
     * **`Module`** 游戏逻辑模块目录，游戏启动后，服务器/客户端会分别载入对应的模块目录
       * <a name='S_Module'>**`S_Module`**</a> 服务器游戏逻辑目录
         * 服务器逻辑模块放在这里，框架启动后，服务器会自动载入并执行`Init()`和`Update()`
       * <a name='C_Module'>**`C_Module`**</a> 客户端游戏逻辑目录
         * 客户端逻辑模块放在这里，框架启动后，客户端会自动载入并执行`Init()`和`Update()`
         * **`LanguageUtilModule`** 多语言工具，用于读取多语言表中的翻译文本
-    * **`Xls`** Excel转换成Lua文件目录，框架启动后会自动载入，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
-    * **`Csv`** CSV文件目录，框架启动后会根据[`Global.Define.ConfigModule`](#ConfigModule)自动载入生成Lua Table
+    * <a name='Xls'>**`Xls`**</a> Excel转换成Lua文件目录，框架启动后会自动载入，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
+    * <a name='Csv'>**`Csv`**</a> CSV文件目录，框架启动后会根据[`Global.Define.ConfigModule`](#ConfigModule)自动载入生成Lua Table
   * **`S_Code`** 服务器脚本目录
     * **`ServerMainScript`** Ava框架服务器入口，启动Ava框架 ![入口][3]
   * **`SpawnLocations`** 玩家出生点 ![编辑器默认][1]
