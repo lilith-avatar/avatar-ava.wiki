@@ -34,6 +34,8 @@
 本手册适用于对编辑器、Lua以及面向对象有一定了解，想快速上手框架的同学。
 
 ## 层级结构
+
+### Hierarchy
 > * **`World`** 世界根节点
 > 	* **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][default]
 >     * **`LuaFunctionScript`** Lua常用函数库
@@ -49,12 +51,35 @@
 详细框架结构参考[Hierarchy][hierarchy]
 
 
+### 层级引用关系
+
+* 游戏逻辑层：`Define`，`S_Module`，`C_Module`
+* 框架层：`Framework`
+* 基础层：`LuaFunctionScript`，`ModuleRequireScript`，`Utility`
+
+引用关系：自上而下引用，禁止反向引用。
+
+* 逻辑层可以引用框架层和基础层的模块脚本
+* 框架层可以引用基础层，但是不允许引用游戏逻辑层的
+* 基础层不引用任何其他模块
+
+(`Plugin`插件内容独立于框架，稍后会更新)
+
 ## 框架启动流程
-1. 先载入`Global`下的所有脚本，执行顺序自上而下
-   * 
-2. 启动框架
-3. 运行框架中的`Init()`初始化函数
-4. 运行框架中的`Update()`更新函数
+1. 运行`LuaFunctionScript`，在`_G`下扩展Lua标准库
+2. 运行`ModuleRequireScript`，载入`Global`下的所有脚本，载入顺序自上而下
+   * 客户端/服务器在各自的Lua虚拟机中载入基础层、框架层、游戏逻辑层代码
+3. 启动框架
+   * 服务器：运行`World.S_Code.ServerMainScript`，会执行`ServerModule`中的`Run`函数
+   * 客户端：运行`Player.C_Code.ClientMainScript`，会执行`ClientModule`中的`Run`函数
+4. 框架层运行：在`ServerModule`和`ClientModule`中启动服务器/客户端框架
+   1. 初始化全局随机种子，用于Lua的`math.random()`函数
+   2. 初始化心跳
+   3. 根据`EventsModule`中定义的事件，生成对应的`CustomEvent`节点
+   4. 预加载所有的CSV表格，转换为Lua Table，加载的CSV在`ConfigModule`里定义
+   5. 启动心跳
+   6. 初始化游戏逻辑层模块：运行游戏逻辑层模块的`Init()`函数
+   7. 启动`Update()`函数：运行游戏逻辑层每个模块中的`Update()`更新函数
 
 ## Script
 
