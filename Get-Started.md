@@ -1,8 +1,10 @@
-本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，在网盘上有更加详细的框架及编辑器运行机制讲解视频。由于本人对框架的认识仍然是片面的，若有不妥的地方，可以提出相应的修改意见。
+本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，在网盘上有更加详细的框架及编辑器运行机制讲解视频。若有不足或者新需求，请随时指出。
 
 ## 目录
 
 > - [适用对象](#适用对象)
+> - [层级结构](#层级结构)
+> - [框架启动流程](#框架启动流程)
 > - [Script](#Script)
 >   - [LuaFunction](#LuaFunction)
 >   - [ModuleRequire](#ModuleRequire)
@@ -29,7 +31,30 @@
 
 
 ## 适用对象
-本手册适用于对编辑器、Lua以及面向对象有一定了解，想快速上手框架的同学
+本手册适用于对编辑器、Lua以及面向对象有一定了解，想快速上手框架的同学。
+
+## 层级结构
+> * **`World`** 世界根节点
+> 	* **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][default]
+>     * **`LuaFunctionScript`** Lua常用函数库
+>     * <a name='ModuleRequireScript'>**`ModuleRequireScript`**</a> Ava框架模块脚本载入脚本，用于自定义模块载入
+>     * **`Utility`** 工具模块目录，客户端服务器可通用
+>     * **`Framework`** Ava框架目录，用于启动游戏主循环，与游戏业务无关
+>     * **`Plugin`** 插件模块目录，用于存放独立的自定义插件
+>     * **`Define`** 定义模块目录，用于存储数据
+>     * **`Module`** 游戏逻辑模块目录，游戏启动后，服务器/客户端会分别载入对应的模块目录
+>       * <a name='S_Module'>**`S_Module`**</a> 服务器游戏逻辑目录
+>       * <a name='C_Module'>**`C_Module`**</a> 客户端游戏逻辑目录
+
+详细框架结构参考[Hierarchy][hierarchy]
+
+
+## 框架启动流程
+1. 先载入`Global`下的所有脚本，执行顺序自上而下
+   * 
+2. 启动框架
+3. 运行框架中的`Init()`初始化函数
+4. 运行框架中的`Update()`更新函数
 
 ## Script
 
@@ -393,5 +418,10 @@
 
 #### 若想快速查阅框架中自带的一些方法，可以查阅[参考手册](https://github.com/lilith-avatar/avatar-ava/wiki/Reference)
 
+[hierarchy]: https://github.com/lilith-avatar/avatar-ava/wiki/Hierarchy
 [lua_func_script]: https://github.com/lilith-avatar/avatar-ava/blob/master/code/['World']['Global']['LuaFunctionScript'].Script.lua
 [lua_func_wiki]: https://wiki.lilithgames.com/x/tSkMAg
+
+[default]: https://img.shields.io/static/v1?style=flat-square&label=编辑器&message=默认&color=blue
+[out-of-date]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=已作废&color=red
+[entry]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=入口&color=green

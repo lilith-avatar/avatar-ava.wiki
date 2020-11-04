@@ -2,9 +2,9 @@
 
 ## <a name='world'>World Hierarchy</a> 世界节点树
 > * **`World`** 世界根节点
->   * **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][1]
->     * **`DataStore`** 长期数据存储 ![编辑器默认][1]
->     * **`AutoAssignTeamScript`** 自动分配组队脚本  ![编辑器默认][1]
+>   * **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][default]
+>     * **`DataStore`** 长期数据存储 ![编辑器默认][default]
+>     * **`AutoAssignTeamScript`** 自动分配组队脚本  ![编辑器默认][default]
 >     * **`LuaFunctionScript`** Lua常用函数库
 >     * <a name='ModuleRequireScript'>**`ModuleRequireScript`**</a> Ava框架模块脚本载入脚本，用于自定义模块载入
 >     * **`Utility`** 工具模块目录，客户端服务器可通用
@@ -14,7 +14,7 @@
 >       * **`XlsUtilModule`** Excel生成的Lua代码载入工具，用于载入[`Global.Xls`](#Xls)目录下的Lua文件，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
 >       * **`EventUtilModule`** [`S_Module`](#S_Module)和[`C_Module`](#C_Module)中的事件自动绑定工具
 >       * **`TimeUtilModule`** 时间工具，用于函数的延时执行和按照时间间隔循环执行
->       * **`LogUtilModule`** 日志输出工具 ![已作废][2]
+>       * **`LogUtilModule`** 日志输出工具 ![已作废][out-of-date]
 >       * **`CamUtilModule`** 相机控制工具
 >       * **`UuidModule`** 生成UUID
 >       * **`LuaJsonUtilModule`** Lua与JSON相互转换工具
@@ -45,32 +45,32 @@
 >     * <a name='Xls'>**`Xls`**</a> Excel转换成Lua文件目录，框架启动后会自动载入，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
     * <a name='Csv'>**`Csv`**</a> CSV文件目录，框架启动后会根据[`Global.Define.ConfigModule`](#ConfigModule)自动载入生成Lua Table
 >   * **`S_Code`** 服务器脚本目录
->     * **`ServerMainScript`** Ava框架服务器入口，启动Ava框架 ![入口][3]
->   * **`SpawnLocations`** 玩家出生点 ![编辑器默认][1]
->   * **`BGM`** 背景音乐 ![编辑器默认][1]
->   * **`Sky`** 天空盒 ![编辑器默认][1]
->   * **`Players`** 玩家槽位 ![编辑器默认][1]
->   * **`Terrain`** 地形 ![编辑器默认][1]
->   * **`StaticSpace`** 静态场景节点 ![编辑器默认][1]
->     * **`BaseFloor`** 地面 ![编辑器默认][1]
+>     * **`ServerMainScript`** Ava框架服务器入口，启动Ava框架 ![入口][entry]
+>   * **`SpawnLocations`** 玩家出生点 ![编辑器默认][default]
+>   * **`BGM`** 背景音乐 ![编辑器默认][default]
+>   * **`Sky`** 天空盒 ![编辑器默认][default]
+>   * **`Players`** 玩家槽位 ![编辑器默认][default]
+>   * **`Terrain`** 地形 ![编辑器默认][default]
+>   * **`StaticSpace`** 静态场景节点 ![编辑器默认][default]
+>     * **`BaseFloor`** 地面 ![编辑器默认][default]
 
 ## <a name='player'>Player Hierarchy</a> 玩家节点树 
-> * **`Player`** 玩家Archetype ![编辑器默认][1]
->   * **`Avatar`** 玩家形象 ![编辑器默认][1]
+> * **`Player`** 玩家Archetype ![编辑器默认][default]
+>   * **`Avatar`** 玩家形象 ![编辑器默认][default]
 >   * **`Local`** 玩家本地目录，在`Local`下的脚本和对象只对客户端本地可见
->     * **`Independent`** Free节点目录，在`Independent`下的节点是ConstrainFree，详情见[wiki](https://wiki.lilithgames.com/pages/viewpage.action?pageId=24026097) ![编辑器默认][1]
->       * **`GameCam`** 游戏相机 ![编辑器默认][1]
->     * **`GuiControl`** ![编辑器默认][1]
+>     * **`Independent`** Free节点目录，在`Independent`下的节点是ConstrainFree，详情见[wiki](https://wiki.lilithgames.com/pages/viewpage.action?pageId=24026097) ![编辑器默认][default]
+>       * **`GameCam`** 游戏相机 ![编辑器默认][default]
+>     * **`GuiControl`** ![编辑器默认][default]
 >     * **`C_Code`** 服务器脚本目录
->       * **`PlayerControlScript`** 玩家控制默认脚本，用于控制玩家移动等基本操作 ![编辑器默认][1]
->       * <a name='PlayerGuiScript'>**`PlayerGuiScript`**</a> 玩家GUI默认脚本，用于显示玩家姓名、血条等，控制[`NameGui`](#NameGui)和[`HealthGui`]>(#HealthGui) ![编辑器默认][1]
->       * **`ClientMainScript`** Ava框架客户端入口，启动Ava框架  ![入口][3]
->   * <a name='NameGui'>**`NameGui`**</a> 玩家姓名UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
->   * <a name='HealthGui'>**`HealthGui`**</a> 玩家血条UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][1]
+>       * **`PlayerControlScript`** 玩家控制默认脚本，用于控制玩家移动等基本操作 ![编辑器默认][default]
+>       * <a name='PlayerGuiScript'>**`PlayerGuiScript`**</a> 玩家GUI默认脚本，用于显示玩家姓名、血条等，控制[`NameGui`](#NameGui)和[`HealthGui`]>(#HealthGui) ![编辑器默认][default]
+>       * **`ClientMainScript`** Ava框架客户端入口，启动Ava框架  ![入口][entry]
+>   * <a name='NameGui'>**`NameGui`**</a> 玩家姓名UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][default]
+>   * <a name='HealthGui'>**`HealthGui`**</a> 玩家血条UI，被[`PlayerGuiScript`](#PlayerGuiScript)脚本控制 ![编辑器默认][default]
 > 
 > * <a name='GuideArchetype'>**`GuideArchetype`**</a> 玩家引导插件所需的Archetype，被[`Global.Plugin.FUNC_Guide`](#FUNC_Guide)插件控制
 >   * **`ClickGuide`** 点击事件的UI Panel
 
-[1]: https://img.shields.io/static/v1?style=flat-square&label=编辑器&message=默认&color=blue
-[2]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=已作废&color=red
-[3]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=入口&color=green
+[default]: https://img.shields.io/static/v1?style=flat-square&label=编辑器&message=默认&color=blue
+[out-of-date]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=已作废&color=red
+[entry]: https://img.shields.io/static/v1?style=flat-square&label=ava&message=入口&color=green
