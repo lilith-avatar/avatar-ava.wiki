@@ -1,14 +1,14 @@
 这里是`avatar-ava.smap`中的Hierarchy层级关系，分为是[世界节点树](#world)和[玩家节点树](#player)。
 
-## <a name='world'>World Hierarchy</a> 世界节点数
+## <a name='world'>World Hierarchy</a> 世界节点树
 * **`World`** 世界根节点
   * **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][1]
     * **`DataStore`** 长期数据存储 ![编辑器默认][1]
     * **`AutoAssignTeamScript`** 自动分配组队脚本  ![编辑器默认][1]
     * **`LuaFunctionScript`** Lua常用函数库
-    * **`ModuleRequireScript`** Ava框架模块脚本载入脚本，用于自定义模块载入
+    * <a name='ModuleRequireScript'>**`ModuleRequireScript`**</a> Ava框架模块脚本载入脚本，用于自定义模块载入
     * **`Utility`** 工具模块目录，客户端服务器可通用
-      * **`ModuleUtilModule`** 模块载入工具，用于`ModuleRequireScript`里的批量载入
+      * **`ModuleUtilModule`** 模块载入工具，用于[`ModuleRequireScript`](#ModuleRequireScript)里的批量载入
       * **`NetUtilModule`** 网络事件发送工具
       * **`CsvUtilModule`** CSV表格载入工具
       * **`XlsUtilModule`** Excel生成的Lua代码载入工具，转换工具[avatar-x2l](https://github.com/lilith-avatar/avatar-ava-xls2lua)
