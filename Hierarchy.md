@@ -1,6 +1,6 @@
-这里是`avatar-ava.smap`中的Hierarchy层级关系，分为是世界节点数和玩家节点树。
+这里是`avatar-ava.smap`中的Hierarchy层级关系，分为是[世界节点树](#world)和[玩家节点树](#player)。
 
-## World Hierarchy 世界节点数
+## <a name='world'>World Hierarchy</a> 世界节点数
 * **`World`** 世界根节点
   * **`Global`** 全局作用域，客户端和服务器都会执行 ![编辑器默认][1]
     * **`DataStore`** 长期数据存储 ![编辑器默认][1]
@@ -54,7 +54,7 @@
   * **`StaticSpace`** 静态场景节点 ![编辑器默认][1]
     * **`BaseFloor`** 地面 ![编辑器默认][1]
 
-## Player Hierarchy 玩家节点树
+## <a name='player'>Player Hierarchy</a> 玩家节点树 
 * **`Player`** 玩家Archetype ![编辑器默认][1]
   * **`Avatar`** 玩家形象 ![编辑器默认][1]
   * **`Local`** 玩家本地目录，在`Local`下的脚本和对象只对客户端本地可见
