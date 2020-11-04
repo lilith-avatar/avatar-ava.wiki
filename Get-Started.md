@@ -1,4 +1,4 @@
-本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，在网盘上有更加详细的框架及编辑器运行机制讲解视频，由于本人对框架的认识仍然是片面的，若有不妥的地方，可以提出相应的修改意见。
+本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，在网盘上有更加详细的框架及编辑器运行机制讲解视频。由于本人对框架的认识仍然是片面的，若有不妥的地方，可以提出相应的修改意见。
 
 ## 目录
 
@@ -37,7 +37,7 @@
 
 ### LuaFunction
 
-打开World->Global下的`LuaFunctionScript`，可以看到非常多的函数定义，这些是对Lua标准库的扩展，具体的用法可以查看[注释](https://github.com/lilith-avatar/avatar-ava/blob/master/Code/Luas/%5B'World'%5D%5B'Global'%5D%5B'LuaFunctionScript'%5D.Script.lua)或者查看[Wiki](https://wiki.lilithgames.com/pages/viewpage.action?pageId=34351541)上的使用说明
+打开World->Global下的`LuaFunctionScript`，可以看到非常多的函数定义，这些是对Lua标准库的扩展，具体的用法可以查看[注释][lua_func_script]或者查看[Wiki][lua_func_wiki]上的使用说明
 
 ### ModuleRequire
 
@@ -392,3 +392,6 @@
 ## 参考手册
 
 #### 若想快速查阅框架中自带的一些方法，可以查阅[参考手册](https://github.com/lilith-avatar/avatar-ava/wiki/Reference)
+
+[lua_func_script]: https://github.com/lilith-avatar/avatar-ava/blob/master/code/['World']['Global']['LuaFunctionScript'].Script.lua
+[lua_func_wiki]: https://wiki.lilithgames.com/x/tSkMAg
