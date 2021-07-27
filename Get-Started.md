@@ -1,37 +1,13 @@
-本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，在网盘上有更加详细的框架及编辑器运行机制讲解视频。若有不足或者新需求，请随时指出。
+本手册旨在让大家快速上手本框架，更多的作为范例供大家查阅，若有不足或者遗漏，请随时指出。
 
 ## 目录
 
-> - [适用对象](#适用对象)
+> - [适用范围](#适用范围)
 > - [层级结构](#层级结构)
-> - [框架启动流程](#框架启动流程)
-> - [Script](#Script)
->   - [LuaFunction](#LuaFunction)
->   - [ModuleRequire](#ModuleRequire)
->   - [ServerMain](#ServerMain)
->   - [PlayerMain](#PlayerMain)
-> - [Module](#Module)
->   - [Define](#Define)
->      - [GlobalDef](#GlobalDef)
->      - [ConstDef](#ConstDef)
->   - [服务器模块](#服务器模块)
->      - [GameMgrModule](#GameMgrModule)
->      - [CsvConfigModule](#CsvConfigModule)
->      - [编写一个服务器模块](#编写一个服务器模块)
->   - [客户端模块](#客户端模块)
->      - [PlayerMgrModule](#PlayerMgrModule)
->      - [编写一个客户端模块](#编写一个客户端模块)
->   - [双端通信](#前后端通信)
->      - [NetUtil](#NetUtil)
->      - [事件监听](#事件监听)
->      - [事件绑定](#事件绑定)
-> - [Plugin](#Plugin)
->   - [UI动效编辑](#UI动效编辑)
-> - [参考手册](#参考手册)
 
-
-## 适用对象
-本手册适用于对编辑器、Lua以及面向对象有一定了解，想快速上手框架的同学。
+## 适用范围
+>* 适用人群：本手册适用于对编辑器、Lua以及面向对象有一定了解，想快速上手框架的同学。
+>* 适用框架版本：v 3.x.
 
 ## 层级结构
 
@@ -78,8 +54,8 @@
    3. 根据`EventsModule`中定义的事件，生成对应的`CustomEvent`节点
    4. 预加载所有的CSV表格，转换为Lua Table，加载的CSV在`ConfigModule`里定义
    5. 启动心跳
-   6. 初始化游戏逻辑层模块：运行游戏逻辑层模块的`Init()`函数
-   7. 启动`Update()`函数：运行游戏逻辑层每个模块中的`Update()`更新函数
+   6. 初始化游戏逻辑层模块：顺序执行运行游戏逻辑层模块的`InitDefault()`、`Awake()`、`Start()`函数
+   9. 启动`更新`函数：顺序执行运行游戏逻辑层每个模块中的`Update()`、`LateUpdate()`、`FixedUpdate()`更新函数
 
 ## Script
 
@@ -87,255 +63,127 @@
 
 ### LuaFunction
 
-打开World->Global下的`LuaFunctionScript`，可以看到非常多的函数定义，这些是对Lua标准库的扩展，具体的用法可以查看[注释][lua_func_script]或者查看[Wiki][lua_func_wiki]上的使用说明
+打开World->Global下的`LuaFunctionScript`，可以看到非常多的函数定义，这些是对Lua标准库的扩展，具体的用法可以查看[注释][lua_func_script]上的使用说明
 
 ### ModuleRequire
 
-框架的模块引用脚本，所有模块都应该在这里引用，并且可以在全局进行调用
+框架的模块引用脚本，所有模块都在这里引用,按照正确的框架目录进行模块的存放，即可不需要在这里手动进行模块的引用。
 
 ### ServerMain
 
-服务器代码的入口，原则上不必更改ServerMain中的内容，在框架自带的脚本中有一些用来测试的代码，可以删去，更改为如下：
+服务器代码的入口，原则上不必更改ServerMain中的内容
 ``` lua
-	--- 服务器代码入口
-	-- @script Server Main Function
-	-- @copyright Lilith Games, Avatar Team
-	-- @author XXX, XXX
-
-	GameMgr:Init()
-	invoke(
-    function()
-        GameMgr:StartUpdate()
-    end
-	)
+--- 服务器代码入口
+-- @script Server Main Function
+-- @copyright Lilith Games, Avatar Team
+-- @author Yuancheng Zhang
+Server:Run()
 ```
-### PlayerMain
+### ClientMain
 
-客户端代码的入口，对PlayerMgr进行了初始化，不用更改里面的内容
+客户端代码的入口,不用更改里面的内容
+```lua
+--- 客户端代码入口
+-- @script Client Main Function
+-- @copyright Lilith Games, Avatar Team
+Client:Run()
+
+```
 
 ## Module
 框架中所有的模块都存放在World->Global->Module下，打开编辑器中的目录可以看到S\_Module和C\_Module两个文件夹，分别存放服务器模块和客户端模块。此部分主要介绍框架中自带的模块，以及如何着手编写模块。
 
 ### Define
 
-框架的World->Define目录下自带了两个模块，在模块下可以进行一些全局的定义。
+框架的World->Define目录下自带了四个模块，在模块下可以进行一些全局的定义。
 
-#### GlobalDef
+#### Defualt
 全局变量在GlobalDef下定义
 
-#### ConstDef
+#### Const
 全局常量在ConstDef下定义
 
-### 服务器模块
-框架服务器模块中自带有`GameMgrModule`和`CsvConfigModule` (其实还有`ExampleAModule`模块，但仅仅是示例，不算在框架自带模块内)
- 
-本部分具体讲解这两个模块的作用，以及如何自己编写一个服务器模块。
+#### Config
+用于载入Xls文件夹的模块
 
-#### GameMgrModule
-打开World->Global->Module->S\_Module下的`GameMgrModule`模块可以看到：
+#### Events
+CustomEvent的定义模块，用于事件动态生成
 
-``` lua    
-	--- 初始化
-	function GameMgr:Init()
-	    print('[信息] GameMgr:Init')
-    	this = self
-    	self:InitListeners()
+### 编写一个服务器模块
 
-    	-- TODO: 其他服务器模块初始化
-    	ExampleA:Init()
-    	CsvConfig:Init()
-	end
-``` 
-这是模块的初始化函数，所有的服务器模块初始化都将在这里执行，并建议所有模块的初始化函数都命名为`Init()`
-
-``` lua
-	--- 初始化Game Manager自己的监听事件
-	function GameMgr:InitListeners()
-    	EventUtil.LinkConnects(world.S_Event, GameMgr, 'GameMgr', this)
-	end
-``` 
-这是模块的监听事件函数，在后面具体编写服务器模块的时候我们可能也会使用到
-
-``` lua
-	--- Update函数
-	-- @param dt delta time 每帧时间
-	function GameMgr:Update(dt)
-    	-- TODO: 其他服务器模块Update
-    	ExampleA:Update(dt)
-	end
-``` 
-这是模块的Update函数，每个服务器模块中需要每帧执行的事件都会放到这里进行调用
-
-本部分只是对GameMgrModule进行了一些最简单的介绍，在后面的部分会讲解如何使用他们
-
-
-
-#### CsvConfigModule
-
-这是一个CSV读表工具，在 [CSV读表工具](https://wiki.lilithgames.com/x/RGEMAg "Wiki") 和代码注释中已经有非常详细的说明，本部分不再赘述。
-
-
-
-#### 编写一个服务器模块
+本部分具体讲解如何自己编写一个服务器模块。
 
 在World->Module->S_Module中新建一个`ModuleScript`,命名为`PrintAModule`，代码如下：
 ``` lua
-	---这是一个只会打印A的模块
-	-- @module PrintAModule
-	local PrintA, this = {}, nil
-	
-	--- 初始化
-	function PrintA:Init()
-	    print('[信息]PrintAModule:初始化')
-	    this = self
-	    self:InitListeners()
-	end
-	
-	function PrintA:InitListeners()
-	    EventUtil.LinkConnects(world.S_Event, PrintA, 'PrintA', this)
-	end
-	
-	--- Update函数
-	-- @param dt delta time 每帧时间
-	function PrintA:Update(dt)
-	    print('我是一个每帧都会打印的A')
-	end
-	
-	return PrintA
+---这是一个只会打印A的模块
+-- @module PrintAModule
+local PrintA, this = ModuleUtil.New('PrintA', ServerBase)
+
+--- 初始化
+function PrintA:InitDefault()
+    print('[信息]PrintAModule:初始化数据')
+end
+
+--- Update函数
+-- @param dt delta time 每帧时间
+function PrintA:Update(dt)
+    print('我是一个每帧都会打印的A')
+end
+
+return PrintA
 ``` 
-然后在World->Global下的`ModuleRequireScript`中引用该模块：
-``` lua
-	-- Server Modules
-	GameMgr = require(Module.S_Module.GameMgrModule)
-	CsvConfig = require(Module.S_Module.CsvConfigModule)
-	ExampleA = require(Module.S_Module.ExampleAModule)
-	PrintA = require(Module.S_Module.PrintAModule) -- 新增的模块
-``` 
-在`GameMgrModule`（希望你还记得他在哪）中，对函数进行初始化：
-``` lua
-	--- 初始化
-	function GameMgr:Init()
-	    print('[信息] GameMgr:Init')
-	    this = self
-	    self:InitListeners()
-	
-	    -- TODO: 其他服务器模块初始化
-	    ExampleA:Init()
-	    CsvConfig:Init()
-		PrintA:Init() -- 新增的初始化函数
-	end
-``` 
+
 运行编辑器会在Output中得到以下结果:
-``` lua
-    [2020-04-26 22:12:03.226] [信息]PrintAModule:初始化 
-    [2020-04-26 22:12:03.226] [信息] PrintA共绑定0个事件 
+``` shell
+[06:02:33.351][信息]PrintAModule:初始化数据
+[06:02:33.495]我是一个每帧都会打印的A
+[06:02:33.543]我是一个每帧都会打印的A
+[06:02:33.577]我是一个每帧都会打印的A
+[06:02:33.611]我是一个每帧都会打印的A
+[06:02:33.645]我是一个每帧都会打印的A
+[06:02:33.679]我是一个每帧都会打印的A
+[06:02:33.712]我是一个每帧都会打印的A
+[06:02:33.746]我是一个每帧都会打印的A
+[06:02:33.780]我是一个每帧都会打印的A
+[06:02:33.814]我是一个每帧都会打印的A
+[06:02:33.848]我是一个每帧都会打印的A
 ``` 
-出现以上结果说明模块初始化成功了,但似乎我们编写的Update函数还没有执行成功，所以回到`GameMgrModule`，我们在Update函数下添加一行代码：
-``` lua
-	PrintA:Update(dt)
-``` 
-整个Update函数变成了：
-``` lua	
-	--- Update函数
-	-- @param dt delta time 每帧时间
-	function GameMgr:Update(dt)
-    	-- TODO: 其他服务器模块Update
-    	ExampleA:Update(dt)
-		PrintA:Update(dt) -- 新增的Update函数
-	end
-```
-再次运行编辑器，我们在Output中我们就能看到每帧都在输出如下内容：
-``` lua
-	[2020-04-26 22:16:39.076] 我是一个每帧都会打印的A 
-``` 
+
 至此，我们就在框架中添加了一个会每帧输出字母'A'的模块。
 
-### 客户端模块
+### 编写一个客户端模块
 
-框架客户端模块中自带有`PlayerMgrModule`
-
-本部分具体讲解这个模块的作用，以及如何自己编写一个客户端模块。
-
-#### PlayerMgrModule
-
-打开World->Global->Module->C_Module下的`PlayerMgrModule`
-
-如同`GameMgrModule`模块一样,有初始化函数及Update函数，作用与`GameMgrModule`一样，不过这个模块是在客户端执行的
-
-#### 编写一个客户端模块
-
-首先在Archetype->Player->Local->ScreenGUI下新建一个`Button`，命名为`BtnPrint`，然后在World->Module->C_Module中新建一个`ModuleScript`,命名为`ButtonPrintModule`，代码如下：
+首先在Archetype->Player->Local->ControlGui下新建一个`Button`，命名为`PrintBtn`，然后在World->Module->C_Module中新建一个`ModuleScript`,命名为`ButtonPrintModule`，代码如下：
 ``` lua
-	---这是一个玩家点击对应按钮就会输出的模块
-	-- @module ButtonPrintModule
-	local ButtonPrint, this = {}, nil
-		
-	--- 初始化
-	function ButtonPrint:Init()
-		print('[信息]ButtonPrintModule:初始化')
-		this = self
-		self:InitListeners()
-		
-		--绑定按钮事件
-		localPlayer.Local.ScreenGUI.BtnPrint.OnClick:Connect(PrintButton)
-	end
-		
-	function ButtonPrint:InitListeners()
-		EventUtil.LinkConnects(localPlayer.C_Event, ButtonPrint, 'ButtonPrint', this)
-	end
+---这是一个玩家点击对应按钮就会输出的模块
+-- @module ButtonPrintModule
+local ButtonPrint, this = ModuleUtil.New('ButtonPrint', ClientBase)
 
+--- 初始化
+function ButtonPrint:InitDefault()
+	print('[信息]ButtonPrintModule:初始化')
+	--绑定按钮事件
+	localPlayer.Local.ControlGui.PrintBtn.OnClick:Connect(PrintButton)
+end
 
-	function PrintButton()
-		print('[客户端]你点击了按钮')
-	end
-		
-	return ButtonPrint
+function PrintButton()
+	print('[客户端]你点击了按钮')
+end
+
+return ButtonPrint
 ```
-打开`ModuleRequireScript`,在初始化函数中增加以下代码：
-``` lua
-	ButtonPrint = require(Module.C_Module.ButtonPrintModule) 
-```
-整个文件变成了以下这样：
-``` lua
-	--- 将Global.Module目录下每一个用到模块提前require,定义为全局变量
-	-- @script Module Defines
-	-- @copyright Lilith Games, Avatar Team
 
-	-- Utilities
-	NetUtil = require(Utility.NetUtilModule)
-	CsvUtil = require(Utility.CsvUtilModule)
-	EventUtil = require(Utility.EventUitlModule)
-
-	-- Defines
-	GlobalDef = require(Define.GlobalDefModule)
-	ConstDef = require(Define.ConstDefModule)
-
-	-- Server Modules
-	GameMgr = require(Module.S_Module.GameMgrModule)
-	CsvConfig = require(Module.S_Module.CsvConfigModule)
-	ExampleA = require(Module.S_Module.ExampleAModule)
-
-	-- Client Modules
-	PlayerMgr = require(Module.C_Module.PlayerMgrModule)
-	ExampleB = require(Module.C_Module.ExampleBModule)
-	ButtonPrint = require(Module.C_Module.ButtonPrintModule)  -- 新增的代码
-``` 
 在这里要注意，应该将客户端模块放在指定的地方
 
-打开`PlayerMgrModule`,在初始化函数中加入以下的代码(希望你还记得怎么让模块初始化)：
-``` lua
-	ButtonPrint:Init()
-``` 
 然后运行编辑器，可以看到Output中有以下输出:
 ``` lua
-	[2020-04-27 00:26:41.935] [信息]ButtonPrintModule:初始化 
+	[2020-04-27 00:26:41.935] [信息]ButtonPrintModule:初始化
 ```
 点击界面中的按钮，Output中会增加一行输出：
 ``` lua
-	[2020-04-27 00:26:48.410] [客户端]你点击了按钮 
+	[2020-04-27 00:26:48.410] [客户端]你点击了按钮
 ```
-至此，我们就编写了一个简单的客户端模块，其中涉及到了一些事件绑定，将在下一个部分进行讲解
-
+至此，我们就编写了一个简单的客户端模块.
 
 ### 双端通信
 框架中提供了`NetUtilModule`模块来进行双端通信
@@ -343,13 +191,15 @@
 这一部分主要讲解如何进行事件绑定、事件监听以及NetUtil模块。
 
 #### NetUtil
-打开World->Global->Utility下的`NetUtilModule`,其中内置了以下两种函数：
+打开World->Global->Utility下的`NetUtilModule`,其中内置了以下三种函数：
 ``` lua
-	NetUtil.Fire_C(_eventName, _player, ...)
+	NetUtil.Fire_C(_eventName, _player, ...args)
 
-	NetUtil.Fire_S(_eventName, ...)
+	NetUtil.Fire_S(_eventName, ...args)
+
+	NetUtil.Broadcast(_eventName, ...args)
 ```
-其中Fire_C是向客户端通信，Fire_S是向服务端通信。
+其中`Fire_C`是向客户端通信，`Fire_S`是向服务端通信,`Broadcast`是向客户端广播。
 
 例如：
 ``` lua
@@ -357,21 +207,11 @@
 ```
 会触发客户端下名为`PlayerRebornEvent`的事件，传输的参数为`1`。
 
-#### 事件监听
-对于不是编辑内部自带的事件，我们可以用InitListener()的方式去监听，这个函数会用到World->Global->Utility下的`EventUtilModule`中的`EventUtil.LinkConnects(_eventFolder, _module, _moduleName, _this)`
-
-关于这个方法的详细参数，可以[查看注释](https://github.com/lilith-avatar/avatar-ava/blob/master/Code/Luas/%5B'World'%5D%5B'Global'%5D%5B'Utility'%5D%5B'NetUtilModule'%5D.ModuleScript.lua)。
-
-在[编写一个服务器模块](#编写一个服务器模块)和[编写一个客户端模块](#编写一个客户端模块)中，我们在Init函数里调用了InitListener(),而且在模块中定义了该方法。
-``` lua
-	function ButtonPrint:InitListeners()
-		EventUtil.LinkConnects(localPlayer.C_Event, ButtonPrint, 'ButtonPrint', this)
-	end
-```
-在框架中，_eventFoler参数的值在服务器端为`world.S_Event` , 在客户端的为`localPlayer.C_Event`
+#### 事件枚举
+`CustomEvent`节点在框架中可以通过更改World->Global->Define下的`EventsModule`模块来添加或删除，你在该模块中所列举的事件都会在框架运行时被创建。
 
 #### 事件绑定
-对于不是编辑器内部自带的事件，我们会使用事件名+'Handler'进行绑定，但在绑定之前，应该先在Init()函数中先调用事件监听的函数。
+对于`CustomEvent`的绑定，我们会使用事件名+'Handler'进行绑定，但在绑定之前，应该先在`EventsModule`中先枚举你需要的事件名。
 
 在[编写一个客户端模块](#编写一个客户端模块)的基础上，在World->S_Event下新建一个`Custom Event`,命名为`BtnPrintEvent`
 
