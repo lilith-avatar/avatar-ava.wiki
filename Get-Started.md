@@ -249,10 +249,10 @@ return ButtonPrint
 ``` lua
 	---这是接收玩家点击按钮信息的模块
 	-- @module BtnModule
-	local Btn, this = ModuleUtil.New('Btn', ClientBase)
+	local Btn, this = ModuleUtil.New('Btn', ServerBase)
 		
 	--- 初始化
-	function Btn:InitDefault()
+	function Btn:Init()
 		print('[信息]BtnModule:初始化')
 	end
 
