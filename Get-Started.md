@@ -150,7 +150,7 @@ CustomEvent的定义模块，用于事件动态生成
 local PrintA, this = ModuleUtil.New('PrintA', ServerBase)
 
 --- 初始化
-function PrintA:InitDefault()
+function PrintA:Init()
     print('[信息]PrintAModule:初始化数据')
 end
 
@@ -190,7 +190,7 @@ return PrintA
 local ButtonPrint, this = ModuleUtil.New('ButtonPrint', ClientBase)
 
 --- 初始化
-function ButtonPrint:InitDefault()
+function ButtonPrint:Init()
 	print('[信息]ButtonPrintModule:初始化')
 	--绑定按钮事件
 	localPlayer.Local.ControlGui.PrintBtn.OnClick:Connect(PrintButton)
